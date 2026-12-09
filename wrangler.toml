@@ -1,0 +1,16 @@
+name = "worker-hello"
+main = "build/worker/shim.mjs"
+compatibility_date = "2026-08-18"
+
+[build]
+command = "worker-build --release"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "worker-hello-db"
+database_id = "621e0415-7383-43f7-a82a-79442a1bf9cd"
+
+# once a day at 23:59 UTC: save DAU and CCU into the `daily` table
+# (must run before midnight, because the next day's first ping overwrites last-seen times)
+[triggers]
+crons = ["59 23 * * *"]
